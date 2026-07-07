@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NagiKeep — 集中アプリブロック</title>
+<meta name="description" content="気が散るアプリをブロックして勉強・仕事に集中。集中のあいだに届いた通知はぜんぶ保存、休憩でまとめて読めるから大事な連絡も見逃さない。広告なし・データは端末内。">
+<style>
+:root{
+  --bg:#ffffff;
+  --fg:#16262B;
+  --fg-soft:#5B6E73;
+  --accent:#2E8B96;
+  --accent-strong:#1E6B75;
+  --accent-soft:#E3F1F2;
+  --pain:#FBEEE9;
+  --pain-fg:#B0603C;
+  --card:#F6FAFA;
+  --border:#E1EBEC;
+  --shadow:0 8px 24px rgba(46,139,150,.09);
+  --shadow-strong:0 12px 32px rgba(46,139,150,.18);
+  --slot:#EAF3F4;
+  --slot-line:#9FC6CB;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0E1518; --fg:#E6EEEF; --fg-soft:#9DB0B3;
+    --accent:#5FC2CE; --accent-strong:#8AD6DF; --accent-soft:#143034;
+    --pain:#33201C; --pain-fg:#F0B49E;
+    --card:#131E21; --border:#223235;
+    --shadow:0 8px 24px rgba(0,0,0,.45); --shadow-strong:0 12px 32px rgba(0,0,0,.6);
+    --slot:#152428; --slot-line:#365055;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px; margin:0 auto; padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{line-height:1.4; letter-spacing:.01em}
+h1{font-size:clamp(30px,6vw,52px); font-weight:800; margin:0 0 16px}
+h2{font-size:clamp(24px,4.4vw,36px); font-weight:800; margin:0 0 12px}
+h3{font-size:19px; font-weight:700; margin:0 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:clamp(17px,2.4vw,21px); color:var(--fg-soft)}
+.accent{color:var(--accent)}
+
+/* hero */
+.hero{
+  padding:84px 0 64px;
+  background:radial-gradient(1200px 500px at 50% -120px,var(--accent-soft),transparent 70%);
+  text-align:center;
+}
+.wordmark{font-size:21px; font-weight:700; letter-spacing:.06em; margin-bottom:24px; color:var(--fg)}
+.wordmark .nagi{color:var(--accent); font-weight:800; font-size:26px; margin-right:4px; vertical-align:-2px}
+.eyebrow{
+  display:inline-block; font-size:13px; font-weight:700; letter-spacing:.08em;
+  color:var(--accent-strong); background:var(--accent-soft);
+  padding:6px 14px; border-radius:999px; margin-bottom:20px;
+}
+.hero .en{font-size:clamp(15px,2.2vw,18px); color:var(--fg-soft); font-weight:600; letter-spacing:.02em; margin-bottom:26px}
+.cta{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--accent); color:#fff; text-decoration:none; font-weight:700;
+  padding:15px 28px; border-radius:14px; font-size:17px; box-shadow:var(--shadow-strong);
+}
+.cta.ghost{background:transparent; color:var(--accent); box-shadow:none; border:2px solid var(--border)}
+.cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px}
+.sub{font-size:13px; color:var(--fg-soft); margin-top:14px}
+
+/* image slot */
+.slot{
+  border:2px dashed var(--slot-line); background:var(--slot);
+  border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; color:var(--fg-soft); padding:24px; gap:6px;
+}
+.slot .tag{font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--accent-strong);
+  background:var(--bg); border:1px solid var(--slot-line); border-radius:999px; padding:3px 10px}
+.slot .what{font-weight:700; color:var(--fg)}
+.slot .note{font-size:13px}
+.slot.phone{aspect-ratio:9/17; max-width:250px; margin:0 auto}
+.slot.wide{min-height:220px}
+
+/* two faces */
+.faces{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:8px}
+.face{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:26px; box-shadow:var(--shadow)}
+.face .k{font-size:13px; font-weight:700; color:var(--accent-strong); letter-spacing:.06em; margin-bottom:8px}
+
+/* steps */
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:24px}
+.step{text-align:center}
+.step .n{width:40px; height:40px; border-radius:999px; background:var(--accent); color:#fff;
+  font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 14px}
+
+/* feature grid */
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:24px}
+.card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px}
+.card .ico{font-size:24px; margin-bottom:8px}
+.card p{margin:0; font-size:15px; color:var(--fg-soft)}
+
+/* compare table (static) */
+.cmp{width:100%; border-collapse:collapse; margin-top:20px; font-size:15px; overflow:hidden; border-radius:14px}
+.cmp th,.cmp td{padding:14px 16px; text-align:left; border-bottom:1px solid var(--border)}
+.cmp thead th{background:var(--accent-soft); color:var(--accent-strong); font-weight:700}
+.cmp tbody th{font-weight:600; color:var(--fg)}
+.cmp .yes{color:var(--accent); font-weight:700}
+.cmp .no{color:var(--fg-soft)}
+.cmp-scroll{overflow-x:auto}
+
+/* pricing */
+.price{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px}
+.plan{border:1px solid var(--border); border-radius:18px; padding:26px; background:var(--card)}
+.plan.pro{border:2px solid var(--accent); box-shadow:var(--shadow)}
+.plan .name{font-weight:800; font-size:18px; margin-bottom:4px}
+.plan .free{color:var(--accent-strong)}
+.plan ul{margin:14px 0 0; padding-left:20px; color:var(--fg-soft); font-size:15px}
+.plan li{margin-bottom:6px}
+
+/* faq */
+.faq{margin-top:16px}
+details{border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:12px; background:var(--card)}
+summary{font-weight:700; cursor:pointer; list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{margin:12px 0 0; color:var(--fg-soft); font-size:15px}
+
+footer{border-top:1px solid var(--border); padding:40px 0; text-align:center; color:var(--fg-soft); font-size:14px}
+
+.center{text-align:center}
+.mt{margin-top:28px}
+
+/* editor note (draft only — remove before publish) */
+.draftnote{background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(255,180,0,.06) 8px,rgba(255,180,0,.06) 16px);
+  border:1px solid #E0B000; border-radius:12px; padding:12px 16px; font-size:13px; color:var(--fg-soft); margin:0 auto 8px; max-width:960px}
+.draftnote b{color:#B58600}
+
+@media(max-width:640px){
+  .faces,.steps,.grid,.price{grid-template-columns:1fr}
+  section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap"><div class="draftnote">
+  <b>DRAFT / 日本語版のたたき台</b> — 画像は破線枠＝まだ入っていないスロット。中身（構成・コピー・画像の置き場）を一緒にこねるための版です。公開前にこの黄色帯は消します。
+</div></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="wordmark"><span class="nagi">凪</span>NagiKeep</div>
+    <span class="eyebrow">集中のための静かなアプリブロッカー</span>
+    <h1>心のざわめきが<br>消えていく</h1>
+    <p class="lead">気が散るアプリをそっと遠ざけて<br><strong>集中しているあいだの通知を大切にお預かりします。</strong></p>
+    <div class="cta-row mt">
+      <a class="cta" href="#get">Google Play で入手</a>
+      <a class="cta ghost" href="#how">くわしく見る</a>
+    </div>
+    <p class="sub">データは端末にのみ保存、無料ではじめられます。</p>
+
+    <div class="mt" style="max-width:250px;margin-left:auto;margin-right:auto">
+      <div class="slot phone">
+        <span class="tag">画像①（主役）</span>
+        <span class="what">ブロック画面</span>
+        <span class="note">呼吸アニメ＋「通知は預かっています」<br>＋「集中を続ける」。件数は出さない。</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PAIN ============ -->
+<section>
+  <div class="wrap center">
+    <h2>アプリは開かない。<span class="accent">でも、通知は逃したくない</span></h2>
+    <p class="lead">有名なアプリブロッカーを使っているのに、通知が消えてしまう。<br>家族・部活・バイトの連絡まで見落としてしまう。<br>だから結局、アプリを解除して、また開いてしまう。<br>そんなことは、ありませんか？</p>
+    <p class="lead"><strong>どちらも、あきらめなくて大丈夫。</strong></p>
+  </div>
+</section>
+
+<!-- ============ TWO FACES ============ -->
+<section id="how" style="background:var(--card)">
+  <div class="wrap">
+    <div class="center">
+      <h2>静けさを支える2つの仕組み</h2>
+      <p class="lead">ブロックするだけではありません。</p>
+    </div>
+    <div class="faces">
+      <div class="face">
+        <div class="k">1</div>
+        <h3>アプリからそっと離れて集中</h3>
+        <p>指定したアプリを開こうとすると、静かな画面が落ち着かせてくれます。</p>
+      </div>
+      <div class="face">
+        <div class="k">2</div>
+        <h3>集中しているあいだの通知は大切に保管</h3>
+        <p>整理・保管されていますので、安心して集中できます。</p>
+      </div>
+    </div>
+    <p class="center sub mt">通話・アラームはブロック中もきちんと鳴ります。緊急発信もいつでもできます。</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS (3 steps) ============ -->
+<section>
+  <div class="wrap">
+    <div class="center"><h2>集中のはじめかた</h2></div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>集中をはじめる</h3>
+        <p class="lead" style="font-size:15px">ブロックするアプリを選んで「今すぐ集中」。スケジュールで自動化も。</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>一歩、立ち止まる</h3>
+        <p class="lead" style="font-size:15px">そのアプリを開くと、静かなアニメーションや呼吸で落ち着かせてくれます。そのあいだに届いた通知は保管します。</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>まとめて読む</h3>
+        <p class="lead" style="font-size:15px">終わったら、預かっていた通知をまとめて読むことができます。</p>
+      </div>
+    </div>
+
+    <div class="mt" style="display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:center">
+      <div class="slot phone">
+        <span class="tag">画像②（錨）</span>
+        <span class="what">payoff 画面</span>
+        <span class="note">集中おつかれさま＋預かった通知を<br>会話ごとに束ねた一覧＋件数。</span>
+      </div>
+      <div>
+        <h3>「集中のあいだに、これだけ届いていました」</h3>
+        <p class="lead" style="font-size:16px">集中している時は静かに、終わったらまとめてそっと見せてくれます。読み終えても通知はそのまま残るので、あとからいつでも読み返せます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURE GRID ============ -->
+<section style="background:var(--card)">
+  <div class="wrap">
+    <div class="center"><h2>長く続けられるように</h2></div>
+    <div class="grid">
+      <div class="card"><div class="ico">🔁</div><h3>再起動しても途切れない</h3><p>端末を再起動しても自動復帰。ふと気づいたら切れていた、がありません。</p></div>
+      <div class="card"><div class="ico">📞</div><h3>通話・緊急は妨げない</h3><p>着信とアラームはブロック中でもお知らせ。緊急発信もいつでもできます。</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>データは端末に保存</h3><p>通知もその内容も端末内に保存されます。広告や解析もありません。</p></div>
+      <div class="card"><div class="ico">🎚️</div><h3>強さの指定</h3><p>アプリブロックの強さを選ぶことができます。</p></div>
+      <div class="card"><div class="ico">🍅</div><h3>スケジュール＆ポモドーロタイマー</h3><p>指定の曜日・時間に自動設定。ポモドーロタイマーも（25分集中・5分休憩）。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE (static table) ============ -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <h2>マナーモードではできないこと</h2>
+      <p class="lead">マナーモードでは音が消えるのみで表示はブロックできません。</p>
+    </div>
+    <div class="cmp-scroll">
+      <table class="cmp">
+        <thead>
+          <tr><th>　</th><th>マナーモード</th><th>OS標準の集中モード</th><th>NagiKeep</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>アプリを止める</th><td class="no">×</td><td class="yes">○</td><td class="yes">○</td></tr>
+          <tr><th>通知を画面から消す</th><td class="no">×（見えたまま）</td><td class="yes">○</td><td class="yes">○</td></tr>
+          <tr><th>集中のあいだの通知を保存</th><td class="no">×</td><td class="no">×</td><td class="yes">○ そっと保管</td></tr>
+          <tr><th>あとで読む・検索する</th><td class="no">×</td><td class="no">×</td><td class="yes">○</td></tr>
+          <tr><th>通話・アラーム・緊急発信</th><td class="yes">○</td><td class="yes">○</td><td class="yes">○</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="center mt" style="font-size:15.5px;color:var(--fg-soft)"><strong class="accent" style="font-size:18px">凪</strong>（なぎ）…風がやみ、海が静まること。<br>心の落ち着きを取り戻す、その静けさを名前にしました。</p>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="get" style="background:var(--card)">
+  <div class="wrap">
+    <div class="center">
+      <h2>無料ではじめて、必要なら Pro</h2>
+      <p class="lead">まずは無料で、使ってみてください。広告はありません。</p>
+    </div>
+    <div class="price">
+      <div class="plan">
+        <div class="name free">無料</div>
+        <ul>
+          <li>アプリブロック（今すぐ集中）</li>
+          <li>落ち着く集中画面（呼吸アニメ）</li>
+          <li>集中のあいだの通知を保存</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <div class="name"><span class="accent">Pro</span></div>
+        <p class="lead" style="font-size:15px;margin:0">まとめ読みなど、すべての機能を。</p>
+        <ul>
+          <li><strong>通知のまとめ読み・全期間検索</strong></li>
+          <li>スケジュール＆ポモドーロタイマー</li>
+          <li>継続の記録</li>
+          <li>通知のバックアップ・復元、カスタムカラーテーマ</li>
+        </ul>
+      </div>
+    </div>
+    <div class="center mt">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=jp.sakuradev.notikeep">Google Play で入手</a>
+      <p class="sub">＊価格・プラン表記は看板リローンチと合わせて最終確定（ここは仮）</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="wrap">
+    <div class="center"><h2>よくある質問</h2></div>
+    <div class="faq">
+      <details><summary>大切な連絡を逃さない？</summary>
+        <p>通話とアラームは表示されます。緊急の発信もいつでも可能です。</p></details>
+      <details><summary>データはどこに保存されますか？</summary>
+        <p>データは端末内に保存され、プライバシーも安心です。</p></details>
+      <details><summary>開けなくなってしまうことはない？</summary>
+        <p>パスワードで解除できます。パスワードを忘れても、時間がくれば必ず解除されます。</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>NagiKeep（凪）— 集中アプリブロッカー ＋ 通知キーパー</p>
+    <p style="font-size:12px">データは端末内・広告なし ／ jp.sakuradev.notikeep</p>
+  </div>
+</footer>
+
+</body>
+</html>
