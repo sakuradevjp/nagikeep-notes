@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NagiKeep — O bloqueador de aplicativos para foco que guarda suas notificações</title>
+<meta name="description" content="Bloqueie os aplicativos que você abre sem perceber e concentre-se nos estudos ou no trabalho. Enquanto você foca, todas as notificações ficam guardadas — leia tudo de uma vez no seu intervalo para nunca perder o que importa. Sem anúncios, tudo no seu aparelho.">
+<link rel="canonical" href="https://sakuradevjp.github.io/nagikeep-notes/pt-BR/">
+<link rel="alternate" hreflang="en" href="https://sakuradevjp.github.io/nagikeep-notes/">
+<link rel="alternate" hreflang="ja" href="https://sakuradevjp.github.io/nagikeep-notes/ja/">
+<link rel="alternate" hreflang="ko" href="https://sakuradevjp.github.io/nagikeep-notes/ko/">
+<link rel="alternate" hreflang="zh-CN" href="https://sakuradevjp.github.io/nagikeep-notes/zh-CN/">
+<link rel="alternate" hreflang="zh-TW" href="https://sakuradevjp.github.io/nagikeep-notes/zh-TW/">
+<link rel="alternate" hreflang="es" href="https://sakuradevjp.github.io/nagikeep-notes/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://sakuradevjp.github.io/nagikeep-notes/pt-BR/">
+<link rel="alternate" hreflang="fr" href="https://sakuradevjp.github.io/nagikeep-notes/fr/">
+<link rel="alternate" hreflang="de" href="https://sakuradevjp.github.io/nagikeep-notes/de/">
+<link rel="alternate" hreflang="ru" href="https://sakuradevjp.github.io/nagikeep-notes/ru/">
+<link rel="alternate" hreflang="ar" href="https://sakuradevjp.github.io/nagikeep-notes/ar/">
+<link rel="alternate" hreflang="hi" href="https://sakuradevjp.github.io/nagikeep-notes/hi/">
+<link rel="alternate" hreflang="x-default" href="https://sakuradevjp.github.io/nagikeep-notes/">
+<style>
+:root{
+  --bg:#ffffff; --fg:#16262B; --fg-soft:#5B6E73;
+  --accent:#2E8B96; --accent-strong:#1E6B75; --accent-soft:#E3F1F2;
+  --pain:#FBEEE9; --pain-fg:#B0603C;
+  --card:#F6FAFA; --border:#E1EBEC;
+  --shadow:0 8px 24px rgba(46,139,150,.09); --shadow-strong:0 12px 32px rgba(46,139,150,.18);
+  --slot:#EAF3F4; --slot-line:#9FC6CB;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0E1518; --fg:#E6EEEF; --fg-soft:#9DB0B3;
+    --accent:#5FC2CE; --accent-strong:#8AD6DF; --accent-soft:#143034;
+    --pain:#33201C; --pain-fg:#F0B49E;
+    --card:#131E21; --border:#223235;
+    --shadow:0 8px 24px rgba(0,0,0,.45); --shadow-strong:0 12px 32px rgba(0,0,0,.6);
+    --slot:#152428; --slot-line:#365055;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  line-height:1.75; -webkit-font-smoothing:antialiased;}
+[dir="rtl"] body{font-family:-apple-system,"Segoe UI","Noto Naskh Arabic",sans-serif}
+.wrap{max-width:960px; margin:0 auto; padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{line-height:1.4; letter-spacing:.01em}
+h1{font-size:clamp(30px,6vw,52px); font-weight:800; margin:0 0 16px}
+h2{font-size:clamp(24px,4.4vw,36px); font-weight:800; margin:0 0 12px}
+h3{font-size:19px; font-weight:700; margin:0 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:clamp(17px,2.4vw,21px); color:var(--fg-soft)}
+.accent{color:var(--accent)}
+.langbar{border-bottom:1px solid var(--border); font-size:13px; padding:9px 0}
+.langbar .wrap{display:flex; flex-wrap:wrap; gap:4px 10px; justify-content:center}
+.langbar a{color:var(--fg-soft); text-decoration:none}
+.langbar a:hover{color:var(--accent)}
+.langbar strong{color:var(--accent-strong)}
+.hero{padding:84px 0 64px; background:radial-gradient(1200px 500px at 50% -120px,var(--accent-soft),transparent 70%); text-align:center;}
+.wordmark{font-size:21px; font-weight:700; letter-spacing:.06em; margin-bottom:24px; color:var(--fg)}
+.wordmark .nagi{color:var(--accent); font-weight:800; font-size:26px; margin-right:4px; vertical-align:-2px}
+.eyebrow{display:inline-block; font-size:13px; font-weight:700; letter-spacing:.08em;
+  color:var(--accent-strong); background:var(--accent-soft); padding:6px 14px; border-radius:999px; margin-bottom:20px;}
+.cta{display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; text-decoration:none;
+  font-weight:700; padding:15px 28px; border-radius:14px; font-size:17px; box-shadow:var(--shadow-strong);}
+.cta.ghost{background:transparent; color:var(--accent); box-shadow:none; border:2px solid var(--border)}
+.cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px}
+.sub{font-size:13px; color:var(--fg-soft); margin-top:14px}
+.slot{border:2px dashed var(--slot-line); background:var(--slot); border-radius:18px; display:flex;
+  flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--fg-soft); padding:24px; gap:6px;}
+.slot .tag{font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--accent-strong);
+  background:var(--bg); border:1px solid var(--slot-line); border-radius:999px; padding:3px 10px}
+.slot .what{font-weight:700; color:var(--fg)}
+.slot .note{font-size:13px}
+.slot.phone{aspect-ratio:9/17; max-width:250px; margin:0 auto}
+.faces{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:8px}
+.face{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:26px; box-shadow:var(--shadow)}
+.face .k{font-size:13px; font-weight:700; color:var(--accent-strong); letter-spacing:.06em; margin-bottom:8px}
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:24px}
+.step{text-align:center}
+.step .n{width:40px; height:40px; border-radius:999px; background:var(--accent); color:#fff;
+  font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 14px}
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:24px}
+.card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px}
+.card .ico{font-size:24px; margin-bottom:8px}
+.card p{margin:0; font-size:15px; color:var(--fg-soft)}
+.cmp{width:100%; border-collapse:collapse; margin-top:20px; font-size:15px; overflow:hidden; border-radius:14px}
+.cmp th,.cmp td{padding:14px 16px; text-align:left; border-bottom:1px solid var(--border)}
+[dir="rtl"] .cmp th,[dir="rtl"] .cmp td{text-align:right}
+.cmp thead th{background:var(--accent-soft); color:var(--accent-strong); font-weight:700}
+.cmp tbody th{font-weight:600; color:var(--fg)}
+.cmp .yes{color:var(--accent); font-weight:700}
+.cmp .no{color:var(--fg-soft)}
+.cmp-scroll{overflow-x:auto}
+.price{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px}
+.plan{border:1px solid var(--border); border-radius:18px; padding:26px; background:var(--card)}
+.plan.pro{border:2px solid var(--accent); box-shadow:var(--shadow)}
+.plan .name{font-weight:800; font-size:18px; margin-bottom:4px}
+.plan .free{color:var(--accent-strong)}
+.plan ul{margin:14px 0 0; padding-left:20px; color:var(--fg-soft); font-size:15px}
+[dir="rtl"] .plan ul{padding-left:0; padding-right:20px}
+.plan li{margin-bottom:6px}
+.faq{margin-top:16px}
+details{border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:12px; background:var(--card)}
+summary{font-weight:700; cursor:pointer; list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{margin:12px 0 0; color:var(--fg-soft); font-size:15px}
+footer{border-top:1px solid var(--border); padding:40px 0; text-align:center; color:var(--fg-soft); font-size:14px}
+.center{text-align:center}
+.mt{margin-top:28px}
+.shot{display:block; width:100%; max-width:248px; margin:0 auto; border-radius:24px; box-shadow:var(--shadow-strong); border:1px solid var(--border)}
+.video{padding:56px 0 0}
+.video-embed{position:relative; width:100%; max-width:840px; margin:22px auto 0; aspect-ratio:16/9; border-radius:16px; overflow:hidden; background:#000; box-shadow:var(--shadow-strong)}
+.video-embed.is-portrait{aspect-ratio:9/16; max-width:300px}
+.video-embed iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+@media(max-width:640px){ .faces,.steps,.grid,.price{grid-template-columns:1fr} section{padding:56px 0} }
+</style>
+</head>
+<body>
+
+<div class="langbar"><div class="wrap"><a href="https://sakuradevjp.github.io/nagikeep-notes/">English</a> · <a href="https://sakuradevjp.github.io/nagikeep-notes/ja/">日本語</a> · <a href="https://sakuradevjp.github.io/nagikeep-notes/ko/">한국어</a> · <a href="https://sakuradevjp.github.io/nagikeep-notes/zh-CN/">简体中文</a> · <a href="https://sakuradevjp.github.io/nagikeep-notes/zh-TW/">繁體中文</a> · <a href="https://sakuradevjp.github.io/nagikeep-notes/es/">Español</a> · <strong>Português (BR)</strong> · <a href="https://sakuradevjp.github.io/nagikeep-notes/fr/">Français</a> · <a href="https://sakuradevjp.github.io/nagikeep-notes/de/">Deutsch</a> · <a href="https://sakuradevjp.github.io/nagikeep-notes/ru/">Русский</a> · <a href="https://sakuradevjp.github.io/nagikeep-notes/ar/">العربية</a> · <a href="https://sakuradevjp.github.io/nagikeep-notes/hi/">हिन्दी</a></div></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="wordmark"><span class="nagi">凪</span>NagiKeep</div>
+    <span class="eyebrow">Um bloqueador de aplicativos para um foco tranquilo</span>
+    <h1>O ruído na sua mente<br>desaparece</h1>
+    <p class="lead">Deixe de lado suavemente os aplicativos que você abre sem perceber<br><strong>e nós guardaremos suas notificações enquanto você se concentra.</strong></p>
+    <div class="cta-row mt">
+      <a class="cta" href="#get">Disponível no Google Play</a>
+      <a class="cta ghost" href="#how">Veja como funciona</a>
+    </div>
+    <p class="sub">Tudo fica no seu aparelho. Comece grátis.</p>
+    <div class="mt" style="max-width:250px;margin-left:auto;margin-right:auto">
+      <img class="shot" src="../assets/pt/block.png" alt="Afaste-se dos aplicativos, suavemente" loading="lazy">
+    </div>
+  </div>
+</header>
+
+<section class="video"><div class="wrap">
+  <div class="center"><h2>Veja em ação</h2></div>
+  <div class="video-embed" data-land="7N93wjS98S0" data-port="10ioyKgSXPo" data-title="NagiKeep — O bloqueador de aplicativos para foco que guarda suas notificações">
+    <noscript><iframe src="https://www.youtube.com/embed/7N93wjS98S0?rel=0" title="NagiKeep — O bloqueador de aplicativos para foco que guarda suas notificações" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></noscript>
+  </div>
+</div></section>
+
+<!-- ============ PAIN ============ -->
+<section>
+  <div class="wrap center">
+    <h2>Bloquear os aplicativos. <span class="accent">Mas sem nunca perder uma mensagem.</span></h2>
+    <p class="lead">Você usa um bloqueador de aplicativos conhecido, mas as notificações somem junto.<br>Você perde mensagens da família, de grupos ou do trabalho.<br>Então você desativa o bloqueio e abre o aplicativo de novo.<br>Parece familiar?</p>
+    <p class="lead"><strong>Você não precisa escolher entre um ou outro.</strong></p>
+  </div>
+</section>
+
+<!-- ============ TWO FACES ============ -->
+<section id="how" style="background:var(--card)">
+  <div class="wrap">
+    <div class="center"><h2>Duas coisas que protegem a sua tranquilidade</h2><p class="lead">É muito mais do que apenas bloquear.</p></div>
+    <div class="faces">
+      <div class="face"><div class="k">1</div><h3>Afaste-se dos aplicativos, suavemente</h3><p>Quando você tenta abrir um app escolhido, uma tela tranquila ajuda você a se acalmar.</p></div>
+      <div class="face"><div class="k">2</div><h3>Suas notificações, guardadas em segurança</h3><p>Elas são organizadas e guardadas para você, para que possa focar com total tranquilidade.</p></div>
+    </div>
+    <p class="center sub mt">Chamadas e alarmes ainda tocam durante uma sessão. Chamadas de emergência sempre funcionam.</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS (3 steps) ============ -->
+<section>
+  <div class="wrap">
+    <div class="center"><h2>Como o foco começa</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Comece a focar</h3><p class="lead" style="font-size:15px">Escolha os apps para bloquear e toque em "Focar agora". Ou automatize com uma agenda de foco.</p></div>
+      <div class="step"><div class="n">2</div><h3>Faça uma pausa por um instante</h3><p class="lead" style="font-size:15px">Abra um app bloqueado e uma respiração calma ajudará você a se acalmar. As notificações que chegarem serão guardadas.</p></div>
+      <div class="step"><div class="n">3</div><h3>Leia tudo de uma vez</h3><p class="lead" style="font-size:15px">Quando terminar, leia tudo o que estava guardado, tudo de uma vez.</p></div>
+    </div>
+    <div class="mt" style="display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:center">
+      <img class="shot" src="../assets/pt/payoff.png" alt=""Aqui está o que chegou enquanto você focava"" loading="lazy">
+      <div><h3>"Aqui está o que chegou enquanto você focava"</h3><p class="lead" style="font-size:16px">Em silêncio enquanto você foca, exibidas suavemente todas juntas quando você termina. Elas continuam guardadas mesmo após a leitura, para você rever quando quiser.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURE GRID ============ -->
+<section style="background:var(--card)">
+  <div class="wrap">
+    <div class="center"><h2>Feito para manter o ritmo</h2></div>
+    <div class="grid">
+      <div class="card"><div class="ico">🔁</div><h3>Continua após reiniciar</h3><p>A sessão retoma automaticamente após reiniciar o aparelho — chega de "ih, parou sem eu perceber".</p></div>
+      <div class="card"><div class="ico">📞</div><h3>Nunca bloqueia chamadas ou emergências</h3><p>Chamadas e alarmes passam normalmente durante uma sessão. Chamadas de emergência sempre funcionam.</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>Tudo fica no seu aparelho</h3><p>As notificações e seus conteúdos ficam guardados no seu aparelho. Sem anúncios, sem rastreamento.</p></div>
+      <div class="card"><div class="ico">🔓</div><h3>Desbloqueio único e PIN</h3><p>Precisa mesmo de um app? Libere apenas este, só desta vez. Quer algo mais firme? Exija um PIN.</p></div>
+      <div class="card"><div class="ico">⏰</div><h3>Timer e agenda automática</h3><p>Defina um horário de término e a sessão termina sozinha. Escolha os dias e horários e o foco começa por conta própria.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section>
+  <div class="wrap">
+    <div class="center"><h2>O que o modo silêncio não consegue fazer</h2><p class="lead">O modo silêncio apenas retira o som — ele não consegue bloquear o que você vê.</p></div>
+    <div class="cmp-scroll">
+      <table class="cmp">
+        <thead><tr><th>　</th><th>Modo silêncio</th><th>Modo foco nativo</th><th>NagiKeep</th></tr></thead>
+        <tbody>
+          <tr><th>Bloquear o aplicativo</th><td class="no">×</td><td class="yes">○</td><td class="yes">○</td></tr>
+          <tr><th>Ocultar notificações da tela</th><td class="no">× (ainda visível)</td><td class="yes">○</td><td class="yes">○</td></tr>
+          <tr><th>Guardar notificações durante o foco</th><td class="no">×</td><td class="no">×</td><td class="yes">○ guardadas suavemente</td></tr>
+          <tr><th>Ler e pesquisar mais tarde</th><td class="no">×</td><td class="no">×</td><td class="yes">○</td></tr>
+          <tr><th>Chamadas, alarmes e emergência</th><td class="yes">○</td><td class="yes">○</td><td class="yes">○</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="center mt" style="font-size:15.5px;color:var(--fg-soft)"><strong class="accent" style="font-size:18px">凪</strong> (nagi) — quando o vento cessa e o mar fica calmo.<br>Demos esse nome ao aplicativo inspirados nessa calmaria, o momento em que sua mente sossega.</p>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="get" style="background:var(--card)">
+  <div class="wrap">
+    <div class="center"><h2>Comece grátis, mude para o Pro se precisar</h2><p class="lead">Experimente grátis primeiro. Sem anúncios.</p></div>
+    <div class="price">
+      <div class="plan">
+        <div class="name free">Grátis</div>
+        <ul><li>Bloqueio de apps (Focar agora)</li><li>Tela de bloqueio tranquila (animação de respiração)</li><li>Salvar e ler notificações de uma vez durante o foco</li></ul>
+      </div>
+      <div class="plan pro">
+        <div class="name"><span class="accent">Pro</span></div>
+        <p class="lead" style="font-size:15px;margin:0">Tudo incluído, inclusive as agendas.</p>
+        <ul><li><strong>Pesquisa completa no histórico de notificações e retenção ilimitada</strong></li><li>Timer de encerramento automático e agenda de foco automática</li><li>Resultados de todo o período e visão por dia da semana</li><li>Backup e restauração de notificações e temas de cores personalizados</li></ul>
+      </div>
+    </div>
+    <div class="center mt">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=jp.sakuradev.notikeep">Disponível no Google Play</a>
+      <p class="sub">Confira os preços no Google Play.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="wrap">
+    <div class="center"><h2>FAQ</h2></div>
+    <div class="faq">
+      <details><summary>Vou perder mensagens importantes?</summary><p>Chamadas e alarmes são exibidos. Chamadas de emergência sempre funcionam.</p></details>
+      <details><summary>Onde meus dados são armazenados?</summary><p>No seu aparelho — sua privacidade continua sendo sua.</p></details>
+      <details><summary>Posso acabar trancado para fora do app?</summary><p>Você pode desbloquear com uma senha. Mesmo que a esqueça, um curto período de espera sempre fará o desbloqueio.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>NagiKeep (凪) — Bloqueador de aplicativos para foco + guardião de notificações</p>
+    <p style="font-size:13.5px;color:var(--fg)">Criado e desenvolvido no Japão — sem anúncios, sem rastreamento, tudo fica no seu dispositivo.</p>
+    <p style="font-size:12px">jp.sakuradev.notikeep</p>
+  </div>
+</footer>
+
+<script>
+/* One player per .video-embed: vertical Short on phones, 16:9 on wider screens.
+   Single iframe (no double YouTube load); <noscript> keeps the 16:9 for crawlers. */
+(function () {
+  var portrait = window.matchMedia('(max-width: 640px)').matches;
+  var allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  var boxes = document.querySelectorAll('.video-embed[data-land]');
+  for (var i = 0; i < boxes.length; i++) {
+    var box = boxes[i];
+    var useShort = portrait && box.dataset.port;
+    if (useShort) box.classList.add('is-portrait');
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + (useShort ? box.dataset.port : box.dataset.land) + '?rel=0';
+    f.title = box.dataset.title || '';
+    f.loading = 'lazy';
+    f.setAttribute('allow', allow);
+    f.setAttribute('allowfullscreen', '');
+    box.appendChild(f);
+  }
+})();
+</script>
+</body>
+</html>
