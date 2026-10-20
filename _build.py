@@ -42,6 +42,13 @@ ALLOW = ("accelerometer; autoplay; clipboard-write; encrypted-media; "
 def url_for(subdir): return f"{BASE_URL}/" if subdir == "" else f"{BASE_URL}/{subdir}/"
 
 
+def play_url(hreflang):
+    # The referrer lets NagiKeep's Console attribute installs to the LP and its language page;
+    # it carries no user or device data. "&" is escaped because this lands in an href.
+    referrer = f"utm_source%3Dnagikeep_lp%26utm_medium%3Dweb%26utm_campaign%3D{hreflang}"
+    return f"https://play.google.com/store/apps/details?id=jp.sakuradev.notikeep&amp;referrer={referrer}"
+
+
 def hreflang_block():
     lines = [f'<link rel="alternate" hreflang="{hl}" href="{url_for(sd)}">' for _, sd, hl in LOCALES]
     lines.append(f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}/">')
@@ -95,6 +102,7 @@ def build():
         s["HREFLANG_LINKS"] = hreflang_block()
         s["LANG_SWITCHER"] = lang_switcher(subdir)
         s["CANONICAL_URL"] = url_for(subdir)
+        s["PLAY_URL"] = play_url(hreflang)
         s["ASSET_BASE"] = f"assets/{lang_key}/" if subdir == "" else f"../assets/{lang_key}/"
         s["VIDEO_HTML"] = video_html(lang_key, s.get("VIDEO_H2", "See it in action"), s.get("TITLE", ""))
         out = template
