@@ -103,6 +103,12 @@ def build():
         s["LANG_SWITCHER"] = lang_switcher(subdir)
         s["CANONICAL_URL"] = url_for(subdir)
         s["PLAY_URL"] = play_url(hreflang)
+        # Commerce-law notice: same app, so it shares the page in notikeep-notes. Japanese only.
+        s["LEGAL_LINK"] = (
+            '\n    <p style="font-size:12px"><a href="https://sakuradevjp.github.io/notikeep-notes/ja/legal/">'
+            '特定商取引法に基づく表記</a></p>'
+            if hreflang == "ja" else ""
+        )
         s["ASSET_BASE"] = f"assets/{lang_key}/" if subdir == "" else f"../assets/{lang_key}/"
         s["VIDEO_HTML"] = video_html(lang_key, s.get("VIDEO_H2", "See it in action"), s.get("TITLE", ""))
         out = template
